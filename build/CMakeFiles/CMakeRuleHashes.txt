@@ -1,0 +1,5 @@
+# Hashes of file build rules.
+042de73a9322bb2f80c64fe77cda14d0 SrvDrive_artefacts/JuceLibraryCode/JuceHeader.h
+9bddfe5c42ad94afd2a22f544035aeab SrvDrive_artefacts/JuceLibraryCode/SrvDrive_AU/PkgInfo
+74e650b532df26856032328fd9969851 SrvDrive_artefacts/JuceLibraryCode/SrvDrive_Standalone/PkgInfo
+1a8a591c877d7d4d61aff47189abb881 SrvDrive_artefacts/JuceLibraryCode/SrvDrive_VST3/PkgInfo
