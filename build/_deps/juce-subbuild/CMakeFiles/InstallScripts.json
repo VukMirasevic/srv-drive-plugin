@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/Users/vule/SrvDrivePlugin/build/_deps/juce-subbuild/cmake_install.cmake"
-	],
-	"Parallel" : false
-}

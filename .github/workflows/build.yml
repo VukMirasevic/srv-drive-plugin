@@ -17,14 +17,16 @@ jobs:
 
       - name: Configure and build AU & VST3
         run: |
+          rm -rf build
           cmake -B build -DCMAKE_BUILD_TYPE=Release
           cmake --build build --target SrvDrive_AU SrvDrive_VST3 -j
 
       - name: Stage plugin bundles and package DMG
         run: |
+          rm -rf dmg-staging SRV-Drive-macOS.dmg
           mkdir -p dmg-staging
-          cp -R "$HOME/Library/Audio/Plug-Ins/Components/SRV Drive.component" dmg-staging/
-          cp -R "$HOME/Library/Audio/Plug-Ins/VST3/SRV Drive.vst3" dmg-staging/
+          cp -R "build/SrvDrive_artefacts/Release/AU/SRV Drive.component" dmg-staging/
+          cp -R "build/SrvDrive_artefacts/Release/VST3/SRV Drive.vst3" dmg-staging/
           cat << 'TXT' > dmg-staging/README-INSTALL.txt
           SRV Drive (AU & VST3) - macOS Installation
 
@@ -56,8 +58,10 @@ jobs:
         run: choco install innosetup -y --no-progress
 
       - name: Configure and build VST3
+        shell: pwsh
         run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          if (Test-Path build) { Remove-Item -Recurse -Force build }
+          cmake -B build -A x64
           cmake --build build --target SrvDrive_VST3 --config Release -j
 
       - name: Compile Windows setup EXE
